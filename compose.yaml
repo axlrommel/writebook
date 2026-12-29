@@ -1,0 +1,20 @@
+services:
+  writebook:
+    image: ghcr.io/basecamp/writebook:latest
+    restart: unless-stopped
+    environment:
+      DISABLE_SSL: "1"
+    volumes:
+      - writebook_storage:/rails/storage
+    expose:
+      - "80"
+    networks:
+      - proxy
+
+volumes:
+  writebook_storage:
+
+networks:
+  proxy:
+    external: true
+    name: ${PROXY_NETWORK:-proxy}

@@ -22,8 +22,26 @@ curl https://get.once.com/writebook | sh
 If you'd rather set the Docker image up yourself, you can use `docker run` or `docker compose` to do that.
 The official image is `ghcr.io/basecamp/writebook`.
 
-You'll need to route the incoming web traffic to ports 80 and 443 (or just 80 if you run without SSL).
-To persist the storage of the application, mount a Docker volume to `/rails/storage`.
+The included [compose.yaml](./compose.yaml) runs Writebook alongside other containers without binding host ports.
+It connects Writebook to an existing Docker network used by your reverse proxy and stores application data in a named volume.
+Create the shared network before starting the app:
+
+```sh
+docker network create proxy
+docker compose up -d
+```
+
+If your reverse proxy network has a different name, set `PROXY_NETWORK` when running Compose:
+
+```sh
+PROXY_NETWORK=web docker compose up -d
+```
+
+Configure your reverse proxy to send requests to `http://writebook:80` and terminate HTTPS there.
+`DISABLE_SSL=1` disables Writebook's built-in HTTPS handling; do not publish the container's ports directly to the internet in this setup.
+To use Writebook's built-in SSL instead, remove `DISABLE_SSL`, connect directly to the container's ports, and configure `SSL_DOMAIN`.
+
+To persist the storage of the application, the Compose setup mounts a Docker volume to `/rails/storage`.
 
 You can configure the SSL setting with the following environment variables:
 
