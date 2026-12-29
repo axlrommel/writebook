@@ -6,8 +6,8 @@ services:
       DISABLE_SSL: "1"
     volumes:
       - writebook_storage:/rails/storage
-    expose:
-      - "80"
+    ports:
+      - "127.0.0.1:8090:80"
     networks:
       - proxy
 
