@@ -4,6 +4,7 @@ services:
     restart: unless-stopped
     environment:
       DISABLE_SSL: "1"
+      SECRET_KEY_BASE: "${SECRET_KEY_BASE:?Add SECRET_KEY_BASE to .env}"
     volumes:
       - writebook_storage:/rails/storage
     ports:
